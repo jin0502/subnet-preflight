@@ -1,0 +1,19 @@
+name: SubnetPreflight
+description: Static CI gate for Bittensor subnet repos (rule pack v1)
+inputs:
+  path:
+    description: File or directory to scan
+    required: false
+    default: "."
+  format:
+    description: Report format (json or text)
+    required: false
+    default: "json"
+runs:
+  using: composite
+  steps:
+    - name: Run SubnetPreflight
+      shell: bash
+      run: >-
+        python3 "${{ github.action_path }}/subnet_preflight.py"
+        --format "${{ inputs.format }}" "${{ inputs.path }}"

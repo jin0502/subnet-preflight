@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subnet-preflight"
+version = "1.0.1"
+description = "Static CI gate for Bittensor subnet repos"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+subnet-preflight = "subnet_preflight:main"
+
+[tool.setuptools]
+py-modules = ["subnet_preflight"]
